@@ -1,0 +1,18 @@
+{
+  "language": "ar",
+  "theme": "gray",
+  "auto_profile": true,
+  "auto_scan": false,
+  "sound_fx": true,
+  "motion_fx": true,
+  "ultra_light": false,
+  "confirm_recycle": false,
+  "minimize_to_tray": false,
+  "mini_widget_on_close": true,
+  "mini_widget_mode": "edge",
+  "desktop_context_menu": false,
+  "auto_ram_guard": false,
+  "excluded_apps": [],
+  "excluded_paths": [],
+  "update_url": "https://raw.githubusercontent.com/safoai/safosweep/main/version.json"
+}

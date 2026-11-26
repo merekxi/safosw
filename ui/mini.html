@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SafoSweep Micro</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0d0d16;
+      --border: rgba(255, 102, 0, 0.55);
+      --accent: #ff5500;
+      --accent-2: #ffb000;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --btn-bg: rgba(255, 255, 255, 0.07);
+      --green: #22c55e;
+    }
+    [data-theme="emerald"] {
+      --bg: #071310;
+      --border: rgba(52, 211, 153, 0.55);
+      --accent: #059669;
+      --accent-2: #34d399;
+      --text: #ecfdf5;
+      --muted: #94a3b8;
+      --btn-bg: rgba(255, 255, 255, 0.07);
+      --green: #34d399;
+    }
+    [data-theme="gray"] {
+      --bg: #12151d;
+      --border: rgba(148, 163, 184, 0.55);
+      --accent: #475569;
+      --accent-2: #cbd5e1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --btn-bg: rgba(255, 255, 255, 0.07);
+      --green: #34d399;
+    }
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --border: rgba(234, 88, 12, 0.5);
+      --accent: #ea580c;
+      --accent-2: #c2410c;
+      --text: #0f172a;
+      --muted: #475569;
+      --btn-bg: rgba(15, 23, 42, 0.06);
+      --green: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+    }
+
+    .view { display: none; width: 100%; height: 100%; }
+
+    /* ========== MODE 1: EDGE SLIVER (32x68) ========== */
+    body[data-view="edge"] #edgeView { display: flex; }
+    .edge-tab {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #1b1724, #11111a);
+      border: 1.5px solid var(--accent);
+      cursor: pointer;
+      position: relative;
+    }
+    body[data-side="right"] .edge-tab {
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+    }
+    body[data-side="left"] .edge-tab {
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+    .edge-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    .edge-chev {
+      color: var(--accent-2);
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    body[data-side="left"] .edge-chev { transform: rotate(180deg); }
+
+    /* ========== MODE 2: MICRO FLOATING DOT (40x40) ========== */
+    body[data-view="dot"] #dotView { display: flex; }
+    .micro-dot {
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      position: relative;
+    }
+    .dot-ring {
+      position: absolute;
+      inset: 2px;
+      width: 34px;
+      height: 34px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .dot-track { fill: none; stroke: rgba(148, 163, 184, 0.2); stroke-width: 3; }
+    .dot-prog {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 94;
+      stroke-dashoffset: 30;
+    }
+    .dot-safo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    /* ========== MODE 3: SLIM VERTICAL DOCK (44x168) ========== */
+    body[data-view="expanded"] #pillView { display: flex; }
+    .slim-pill {
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      direction: ltr;
+    }
+    .slim-pill.boosted { border-color: var(--green); }
+
+    .pill-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+      cursor: grab;
+    }
+    .pill-safo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .pill-stat {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-2);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .pill-stat.ok { color: var(--green); }
+
+    .pill-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+    button {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--btn-bg);
+      color: var(--text);
+      width: 30px;
+      height: 24px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    .btn-zap {
+      width: 32px;
+      height: 28px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-tuck { width: 30px; height: 20px; color: var(--muted); }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(-1px) rotate(-5deg); }
+      50% { transform: translateX(2px) rotate(5deg); }
+    }
+    .sweeping .pill-safo { animation: wiggle 0.28s ease-in-out infinite; }
+  </style>
+</head>
+<body data-view="edge" data-side="right">
+  <!-- 1. SLIM SIDE EDGE TAB (32x68) -->
+  <div id="edgeView" class="view edge-tab" title="اضغط لفتح أداة SafoSweep الطولية">
+    <svg class="edge-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    <div class="edge-bar"></div>
+  </div>
+
+  <!-- 2. TINY MICRO FLOATING DOT (40x40) -->
+  <div id="dotView" class="view micro-dot" title="اضغط للتوسيع • اسحب للحافة للإخفاء الجانبي">
+    <svg class="dot-ring" viewBox="0 0 36 36">
+      <circle class="dot-track" cx="18" cy="18" r="15"/>
+      <circle class="dot-prog" id="dotRing" cx="18" cy="18" r="15"/>
+    </svg>
+    <img src="/assets/safo_idle.png" class="dot-safo" alt="Safo" />
+  </div>
+
+  <!-- 3. SLIM EXPANDED BAR (188x40) -->
+  <div id="pillView" class="view slim-pill">
+    <div class="pill-left" id="pillGrip" title="اسحب للتحريك">
+      <img src="/assets/safo_idle.png" id="pillSprite" class="pill-safo" alt="Safo" />
+      <span class="pill-stat" id="pillStat">--%</span>
+    </div>
+
+    <div class="pill-btns">
+      <button class="btn-zap" id="zapBtn" title="تنظيف وتسريع فوري">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </button>
+      <button id="modeSwitchBtn" title="تبديل: شريط جانبي مخفي / نقطة عائمة">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <line x1="15" y1="3" x2="15" y2="21"/>
+        </svg>
+      </button>
+      <button id="expandAppBtn" title="فتح البرنامج الكامل">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+      <button class="btn-tuck" id="tuckBtn" title="طيّ وإخفاء على الجنب">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let cleaning = false;
+    let idleCollapseTimer = null;
+    const pillView = document.getElementById("pillView");
+    const pillSprite = document.getElementById("pillSprite");
+    const pillStat = document.getElementById("pillStat");
+    const dotRing = document.getElementById("dotRing");
+
+    function applyStateObj(st) {
+      if (!st) return;
+      document.body.dataset.view = st.view || "edge";
+      document.body.dataset.side = st.side || "right";
+      resetAutoTuck();
+    }
+
+    function resetAutoTuck() {
+      if (idleCollapseTimer) clearTimeout(idleCollapseTimer);
+      if (document.body.dataset.view === "expanded" && !cleaning) {
+        idleCollapseTimer = setTimeout(() => setExpanded(false), 4800);
+      }
+    }
+
+    async function setExpanded(exp) {
+      try {
+        const res = await fetch("/api/mini/state", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ expanded: exp }),
+        });
+        applyStateObj(await res.json());
+      } catch (_e) {}
+    }
+
+    async function pollMini() {
+      if (document.hidden || cleaning) return;
+      try {
+        const [msRes, stRes, telRes] = await Promise.all([
+          fetch("/api/mini/state"),
+          fetch("/api/settings"),
+          fetch("/api/telemetry"),
+        ]);
+        const ms = await msRes.json();
+        const st = await stRes.json();
+        const tel = await telRes.json();
+
+        document.documentElement.dataset.theme = st.theme || "dark";
+        if (document.body.dataset.view !== ms.view || document.body.dataset.side !== ms.side) {
+          document.body.dataset.view = ms.view;
+          document.body.dataset.side = ms.side;
+        }
+
+        const pct = Math.round(tel.ram_percent || 0);
+        if (!pillStat.classList.contains("ok")) {
+          pillStat.textContent = `${pct}%`;
+        }
+        dotRing.style.strokeDashoffset = (94 * (1 - Math.min(100, pct) / 100)).toFixed(1);
+      } catch (_e) {}
+    }
+
+    // Drag vs Click detection for Edge Tab, Micro Dot, and Pill Grip
+    let isDown = false;
+    let movedTotal = 0;
+    let lastSX = 0;
+    let lastSY = 0;
+
+    function startPointer(e) {
+      if (e.target.closest("button")) return;
+      isDown = true;
+      movedTotal = 0;
+      lastSX = e.screenX;
+      lastSY = e.screenY;
+      resetAutoTuck();
+    }
+
+    document.getElementById("edgeView").addEventListener("mousedown", startPointer);
+    document.getElementById("dotView").addEventListener("mousedown", startPointer);
+    document.getElementById("pillGrip").addEventListener("mousedown", startPointer);
+
+    window.addEventListener("mousemove", async (e) => {
+      resetAutoTuck();
+      if (!isDown) return;
+      const dx = e.screenX - lastSX;
+      const dy = e.screenY - lastSY;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+        movedTotal += Math.abs(dx) + Math.abs(dy);
+        lastSX = e.screenX;
+        lastSY = e.screenY;
+        try {
+          const res = await fetch("/api/mini/move", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ dx, dy }),
+          });
+          const d = await res.json();
+          document.body.dataset.view = d.view;
+          document.body.dataset.side = d.side;
+        } catch (_err) {}
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      // Clean click (without drag) on Edge Sliver or Micro Dot -> Expand!
+      if (movedTotal < 5 && document.body.dataset.view !== "expanded") {
+        setExpanded(true);
+      }
+    });
+
+    // Action Buttons inside Expanded Slim Pill
+    document.getElementById("zapBtn").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (cleaning) return;
+      cleaning = true;
+      if (idleCollapseTimer) clearTimeout(idleCollapseTimer);
+      const btn = document.getElementById("zapBtn");
+      btn.disabled = true;
+      pillView.classList.add("sweeping");
+      pillSprite.src = "/assets/safo_sweep.png";
+      pillStat.classList.remove("ok");
+      pillStat.textContent = "...";
+
+      try {
+        const [res] = await Promise.all([
+          fetch("/api/quick-sweep", { method: "POST" }),
+          new Promise((r) => setTimeout(r, 850)),
+        ]);
+        const d = await res.json();
+        pillView.classList.remove("sweeping");
+        pillView.classList.add("boosted");
+        pillSprite.src = "/assets/safo_victory.png";
+        pillStat.classList.add("ok");
+        pillStat.textContent = `+${d.combined_formatted.replace(" ", "")}`;
+
+        setTimeout(() => {
+          pillSprite.src = "/assets/safo_idle.png";
+          pillView.classList.remove("boosted");
+          pillStat.classList.remove("ok");
+          pillStat.textContent = `${Math.round(d.ram_after_percent)}%`;
+          setExpanded(false); // Automatically tuck back out of the way!
+        }, 1900);
+      } catch (_err) {
+        pillView.classList.remove("sweeping");
+        pillSprite.src = "/assets/safo_idle.png";
+      } finally {
+        cleaning = false;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("modeSwitchBtn").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      try {
+        const res = await fetch("/api/mini/state", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ toggle_mode: true, expanded: false }),
+        });
+        applyStateObj(await res.json());
+      } catch (_e) {}
+    });
+
+    document.getElementById("expandAppBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      fetch("/api/mini/expand", { method: "POST" });
+    });
+
+    document.getElementById("tuckBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setExpanded(false);
+    });
+
+    pollMini();
+    setInterval(pollMini, 3800);
+  </script>
+</body>
+</html>

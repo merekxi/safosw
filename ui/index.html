@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafoSweep — by Safo AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Native Desktop Layout (Instant Clean Launch — Zero Blocking Splash!) -->
+  <div class="app-layout">
+    <!-- Compact Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="side-avatar-wrap">
+          <img src="/assets/safo_logo.png" alt="Safo AI Logo" class="side-avatar" />
+          <span class="side-dot"></span>
+        </div>
+        <div class="side-brand-text">
+          <div class="side-title">SAFOSWEEP</div>
+          <div class="side-ver">v1.0.0 • SAFO AI</div>
+        </div>
+      </div>
+
+      <nav class="side-nav custom-scroll">
+        <button class="nav-item active" data-page="hub">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span data-i18n="nav_hub">الرئيسية</span>
+        </button>
+
+        <button class="nav-item" data-page="home">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+            <path d="M5 17l1 2.5L8.5 20.5 6 21.5 5 24l-1-2.5L1.5 20.5 4 19.5 5 17z"/>
+          </svg>
+          <span data-i18n="nav_home">تنظيف الملفات</span>
+        </button>
+
+        <button class="nav-item" data-page="boost">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span data-i18n="nav_boost">تسريع الجهاز</span>
+        </button>
+
+        <button class="nav-item" data-page="startup">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+            <line x1="12" y1="2" x2="12" y2="12"/>
+          </svg>
+          <span data-i18n="nav_startup">بدء التشغيل</span>
+        </button>
+
+        <button class="nav-item" data-page="space">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+          </svg>
+          <span data-i18n="nav_space">تحليل المساحة</span>
+        </button>
+
+        <button class="nav-item" data-page="log">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span data-i18n="nav_log">السجل</span>
+        </button>
+
+        <button class="nav-item" data-page="settings">
+          <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span data-i18n="nav_settings">الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <button id="openMiniBtn" class="side-theme-btn" title="وضع الكبسولة المصغّرة">
+          <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <rect x="12" y="13" width="7" height="6" rx="1"/>
+          </svg>
+          <span data-i18n="btn_mini_mode">وضع الكبسولة</span>
+        </button>
+        <button id="quickThemeBtn" class="side-theme-btn" title="تغيير المظهر">
+          <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          </svg>
+          <span id="quickThemeLabel">المظهر: ليلي</span>
+        </button>
+        <div id="adminBadge" class="side-status">
+          <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="adminText">وضع قياسي</span>
+        </div>
+        <div class="side-credit">Powered by Safo AI</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main class="content-area">
+      <!-- ==================== PAGE 0: HUB (HOME DASHBOARD — OPENING SCREEN) ==================== -->
+      <section id="page-hub" class="page active">
+        <!-- Top Auto-Detected Hardware Strip -->
+        <div class="hub-device-bar card">
+          <div class="hub-device-left">
+            <div class="hub-device-dot"></div>
+            <span class="hub-device-title" id="hubDeviceSummary">جاري التعرف على مواصفات جهازك...</span>
+          </div>
+          <span class="hub-profile-pill" id="hubProfileBadge" data-i18n="profile_auto_badge">ضبط تلقائي ذكي</span>
+        </div>
+
+        <div class="hub-top-grid">
+          <!-- Redesigned Hero Welcome Card: Live Animated Safo + Balanced Scan CTA -->
+          <div class="hub-hero card">
+            <div class="hub-hero-main">
+              <div class="hub-mascot-stage" id="hubMascotWrap" title="اضغط على سيفو">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+                <canvas id="hubSafoCanvas" width="160" height="175"></canvas>
+              </div>
+
+              <div class="hub-hero-copy">
+                <div class="hub-status-chip">
+                  <span class="pulse-dot"></span>
+                  <span data-i18n="hub_ready">جاهز للاستخدام</span>
+                </div>
+                <h1 data-i18n="hub_welcome">مرحباً بك في SafoSweep</h1>
+                <p data-i18n="hub_tagline">أداة ذكية لتنظيف الكاش وتسريع الويندوز بأمان تام وبضغطة زر.</p>
+
+                <div class="hub-pillars">
+                  <span class="pillar">
+                    <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span data-i18n="pil_fast">أداء أسرع</span>
+                  </span>
+                  <span class="pillar">
+                    <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span data-i18n="pil_stable">آمن 100%</span>
+                  </span>
+                  <span class="pillar">
+                    <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/></svg>
+                    <span data-i18n="pil_clean">جهاز أنظف</span>
+                  </span>
+                </div>
+
+                <div class="hub-cta-bar">
+                  <button id="hubScanBtn" class="btn-primary hub-scan-cta">
+                    <span class="btn-sheen"></span>
+                    <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="7"/>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span data-i18n="hub_start_scan">بدء فحص الجهاز الآن</span>
+                  </button>
+                  <button id="hubQuickBoostBtn" class="btn-secondary hub-boost-cta">
+                    <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span data-i18n="nav_boost">تسريع الجهاز</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PC Health Card -->
+          <div class="hub-health card">
+            <div class="health-head">
+              <span class="cats-title" data-i18n="health_title">حالة الجهاز</span>
+              <svg class="svg-sm accent-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+
+            <div class="health-body">
+              <div class="health-ring-wrap">
+                <svg class="health-svg" viewBox="0 0 100 100">
+                  <circle class="health-bg" cx="50" cy="50" r="40"/>
+                  <circle class="health-fg" id="hubHealthRing" cx="50" cy="50" r="40"/>
+                </svg>
+                <div class="health-center">
+                  <span class="health-score" id="hubHealthScore">95%</span>
+                  <span class="health-label" id="hubHealthLabel" data-i18n="health_good">أداء ممتاز</span>
+                </div>
+              </div>
+
+              <div class="health-metrics">
+                <div class="hm-row">
+                  <span class="hm-name">RAM</span>
+                  <span class="hm-val" id="hubRamVal">-- / -- GB</span>
+                </div>
+                <div class="hm-row">
+                  <span class="hm-name" data-i18n="health_storage">التخزين</span>
+                  <span class="hm-val" id="hubDiskVal">-- / -- GB</span>
+                </div>
+                <div class="hm-row">
+                  <span class="hm-name">CPU</span>
+                  <span class="hm-val" id="hubCpuVal">--%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 4 Quick-Action Feature Cards -->
+        <div class="hub-quick-grid">
+          <button class="quick-card card" data-jump="home">
+            <div class="quick-icon clean">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6M14 11v6"/>
+              </svg>
+            </div>
+            <div class="quick-title" data-i18n="qc_clean_title">تنظيف الملفات</div>
+            <div class="quick-desc" data-i18n="qc_clean_desc">إزالة الملفات المؤقتة والكاش</div>
+          </button>
+
+          <button class="quick-card card" data-jump="boost">
+            <div class="quick-icon boost">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div class="quick-title" data-i18n="qc_boost_title">تسريع الجهاز</div>
+            <div class="quick-desc" data-i18n="qc_boost_desc">تحسين الرام وكاش الشبكة</div>
+          </button>
+
+          <button class="quick-card card" data-jump="startup">
+            <div class="quick-icon startup">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                <line x1="12" y1="2" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="quick-title" data-i18n="qc_startup_title">إدارة بدء التشغيل</div>
+            <div class="quick-desc" data-i18n="qc_startup_desc">تعطيل البرامج غير الضرورية</div>
+          </button>
+
+          <button class="quick-card card" data-jump="space">
+            <div class="quick-icon space">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+              </svg>
+            </div>
+            <div class="quick-title" data-i18n="qc_space_title">تحليل المساحة</div>
+            <div class="quick-desc" data-i18n="qc_space_desc">معرفة الملفات الكبيرة</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 1: CLEANER ==================== -->
+      <section id="page-home" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="home_title">منظّف الكاش الذكي</h1>
+            <p class="page-sub" data-i18n="home_sub">تنظيف سريع وآمن لملفات الكاش المؤقتة بدون المساس بملفاتك</p>
+          </div>
+          <div class="head-chip">
+            <span class="pulse-dot"></span>
+            <span id="stateTagText">جاهز للاستكشاف</span>
+          </div>
+        </div>
+
+        <div class="home-split">
+          <div class="mascot-card card">
+            <div class="speech-mini">
+              <span id="speechText">أهلاً بك! أنا سيفو — تصفّح الخيارات براحتك واضغط "فحص" وقت ما تكون جاهز.</span>
+            </div>
+
+            <div class="canvas-stage" id="mascotStage" title="اضغط على سيفو">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <canvas id="safoCanvas" width="280" height="240"></canvas>
+
+              <div id="scanHud" class="scan-hud hidden">
+                <div class="scan-hud-icons" id="scanHudIcons"></div>
+                <div class="scan-hud-path">
+                  <span class="scan-spinner"></span>
+                  <span id="scanHudPathText">Windows\Temp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-row">
+                <span id="progressLabel" data-i18n="ready_label">في انتظار اختيارك...</span>
+                <span id="progressValue" class="mono-val">--</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="home-actions">
+              <button id="scanBtn" class="btn-secondary">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span data-i18n="btn_scan">فحص</span>
+              </button>
+              <button id="cleanBtn" class="btn-primary">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+                </svg>
+                <span data-i18n="btn_clean">تنظيف الآن</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cats-card card">
+            <div class="cats-head">
+              <span class="cats-title" data-i18n="cat_title">عناصر الكاش المؤقتة</span>
+              <button id="toggleAllBtn" class="btn-tiny" data-i18n="select_all">تحديد الكل</button>
+            </div>
+            <div id="categoriesList" class="categories-list custom-scroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: BOOST COCKPIT ==================== -->
+      <section id="page-boost" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="boost_title">تسريع الجهاز والأداء</h1>
+            <p class="page-sub" data-i18n="boost_sub">مراقبة حية للموارد + تحرير الرام وتنظيف كاش الشبكة DNS</p>
+          </div>
+          <div class="boost-head-pills">
+            <span class="mono-pill" id="osText">Windows</span>
+            <span class="mono-pill" id="uptimeVal">Uptime: --</span>
+          </div>
+        </div>
+
+        <div class="boost-split">
+          <div class="boost-stage-card card">
+            <div class="boost-stage-top">
+              <span class="boost-badge" id="boostStateBadge">TURBO READY</span>
+              <span class="mono-val" id="lifetimeVal">0 B</span>
+            </div>
+
+            <div class="boost-canvas-wrap">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <canvas id="boostCanvas" width="280" height="235"></canvas>
+            </div>
+
+            <div id="boostResultBanner" class="boost-result hidden"></div>
+
+            <button id="boostBtn" class="btn-primary boost-cta-full">
+              <span class="btn-sheen"></span>
+              <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span data-i18n="btn_boost">بدء التسريع الآن (Turbo Boost)</span>
+            </button>
+          </div>
+
+          <div class="boost-right-col">
+            <div class="ring-gauges-grid">
+              <div class="ring-card card">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 80 80">
+                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                    <circle class="ring-fg cpu-ring" id="cpuRing" cx="40" cy="40" r="32"/>
+                  </svg>
+                  <span class="ring-val" id="cpuVal">--%</span>
+                </div>
+                <div class="ring-label" data-i18n="cpu_label">المعالج CPU</div>
+                <div class="ring-sub" data-i18n="cpu_sub">الاستهلاك الحالي</div>
+              </div>
+
+              <div class="ring-card card">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 80 80">
+                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                    <circle class="ring-fg ram-ring" id="ramRing" cx="40" cy="40" r="32"/>
+                  </svg>
+                  <span class="ring-val" id="ramVal">--%</span>
+                </div>
+                <div class="ring-label" data-i18n="ram_label">الذاكرة RAM</div>
+                <div class="ring-sub" id="ramSub">-- / -- GB</div>
+              </div>
+
+              <div class="ring-card card">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 80 80">
+                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                    <circle class="ring-fg disk-ring" id="diskRing" cx="40" cy="40" r="32"/>
+                  </svg>
+                  <span class="ring-val" id="diskVal">--%</span>
+                </div>
+                <div class="ring-label" data-i18n="disk_label">القرص C:</div>
+                <div class="ring-sub" id="diskSub">متاح -- GB</div>
+              </div>
+            </div>
+
+            <div class="boost-modules card">
+              <div class="modules-head">
+                <span class="cats-title" data-i18n="boost_modules_title">وحدات التسريع النشطة</span>
+                <span class="stat-sub" id="runsSub">0 عمليات</span>
+              </div>
+
+              <div class="module-item">
+                <div class="module-icon cyan">
+                  <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/>
+                    <line x1="14" y1="10" x2="14" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/>
+                  </svg>
+                </div>
+                <div class="module-text">
+                  <div class="module-name" data-i18n="mod_ram_title">تحرير الذاكرة العالقة (RAM Trim)</div>
+                  <div class="module-desc" data-i18n="mod_ram_desc">يفرّغ المساحة غير المستخدمة من البرامج المفتوحة فوراً</div>
+                </div>
+                <span class="module-pill" data-i18n="mod_ready">جاهز</span>
+              </div>
+
+              <div class="module-item">
+                <div class="module-icon orange">
+                  <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                </div>
+                <div class="module-text">
+                  <div class="module-name" data-i18n="mod_dns_title">تنظيف كاش الشبكة (DNS Flush)</div>
+                  <div class="module-desc" data-i18n="mod_dns_desc">يمسح عناوين DNS القديمة لتحسين سرعة استجابة الإنترنت</div>
+                </div>
+                <span class="module-pill" data-i18n="mod_ready">جاهز</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: STARTUP MANAGER ==================== -->
+      <section id="page-startup" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="startup_title">إدارة برامج بدء التشغيل</h1>
+            <p class="page-sub" data-i18n="startup_sub">عطّل البرامج غير الضرورية التي تبطئ إقلاع الويندوز</p>
+          </div>
+          <button id="refreshStartupBtn" class="btn-tiny" data-i18n="btn_refresh">تحديث القائمة</button>
+        </div>
+
+        <div class="list-card card">
+          <div id="startupList" class="inner-list custom-scroll"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: DISK SPACE ANALYZER ==================== -->
+      <section id="page-space" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="space_title">تحليل المساحة والملفات الكبيرة</h1>
+            <p class="page-sub" data-i18n="space_sub">اعرف أكثر المجلدات والملفات استهلاكاً لمساحة القرص</p>
+          </div>
+          <button id="analyzeSpaceBtn" class="btn-primary btn-compact" data-i18n="btn_analyze_space">بدء تحليل المساحة</button>
+        </div>
+
+        <div id="spaceScannerStage" class="space-scanner-stage card hidden">
+          <div class="space-radar-wrap">
+            <div class="space-radar-ring r1"></div>
+            <div class="space-radar-ring r2"></div>
+            <div class="space-radar-sweep"></div>
+            <img src="assets/safo_scan.png" alt="Safo Scan" class="space-radar-mascot" onerror="this.style.display='none'" />
+          </div>
+          <div class="space-scanner-info">
+            <div id="spaceScanPhase" class="space-scan-phase">جاري مسح المجلدات والملفات الضخمة...</div>
+            <div class="space-scan-bar-track">
+              <div id="spaceScanBar" class="space-scan-bar-fill"></div>
+            </div>
+            <div id="spaceScanSub" class="space-scan-sub">فحص التنزيلات، المستندات، سطح المكتب، الصور والفيديو</div>
+          </div>
+        </div>
+
+        <div id="spaceFoldersGrid" class="folders-grid"></div>
+
+        <div class="list-card card">
+          <div class="cats-head">
+            <span class="cats-title" data-i18n="large_files_title">أكبر الملفات على جهازك (+5 MB)</span>
+            <div class="space-action-bar">
+              <button id="selectAllFilesBtn" class="btn-tiny hidden" data-i18n="select_all">تحديد الكل</button>
+              <button id="deleteSelectedFilesBtn" class="btn-danger-sm hidden">
+                <svg class="svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                </svg>
+                <span id="deleteSelectedLabel">حذف المحدد</span>
+              </button>
+            </div>
+          </div>
+          <div id="largeFilesList" class="inner-list custom-scroll">
+            <div class="empty-hint" data-i18n="space_empty_hint">اضغط "بدء تحليل المساحة" لعرض أكبر الملفات.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 5: ACTIVITY LOG ==================== -->
+      <section id="page-log" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="log_title">سجل العمليات</h1>
+            <p class="page-sub" data-i18n="log_sub">تفاصيل جميع عمليات الفحص والتنظيف والتسريع</p>
+          </div>
+          <button id="clearLogBtn" class="btn-tiny" data-i18n="clear_log">مسح السجل</button>
+        </div>
+
+        <div class="log-full-card card">
+          <div id="logBox" class="log-box custom-scroll"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 6: SETTINGS ==================== -->
+      <section id="page-settings" class="page">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="settings_title">الإعدادات وقناة سيفو</h1>
+            <p class="page-sub" data-i18n="settings_sub">خصّص أداء البرنامج ليناسب جهازك</p>
+          </div>
+          <button id="langToggle" class="btn-tiny">EN / عربي</button>
+        </div>
+
+        <div class="settings-scroll custom-scroll">
+          <div class="yt-channel-card card">
+            <div class="yt-card-left">
+              <img src="/assets/safo_logo.png" alt="Safo AI Brand" class="yt-avatar" />
+              <div>
+                <div class="yt-title">سيفو Safo AI — YouTube</div>
+                <div class="yt-sub" data-i18n="about_desc">مبرمج ومطوّر هذا البرنامج • اشترك بالقناة لكل جديد بالذكاء الاصطناعي والبرمجة</div>
+              </div>
+            </div>
+            <button id="ytBtn" class="btn-youtube">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span data-i18n="yt_btn">زيارة القناة</span>
+            </button>
+          </div>
+
+          <!-- 4 Themes Picker -->
+          <div class="setting-row card theme-row">
+            <div>
+              <div class="setting-title" data-i18n="set_theme">مظهر البرنامج (الألوان)</div>
+              <div class="setting-desc" data-i18n="set_theme_desc">اختر بين الوضع الليلي، الأخضر النيون، الرمادي، أو النهاري</div>
+            </div>
+            <div class="theme-segmented" id="themeSegmented">
+              <button class="theme-opt active" data-theme-val="dark"><span data-i18n="theme_dark">ليلي</span></button>
+              <button class="theme-opt" data-theme-val="emerald"><span data-i18n="theme_emerald">أخضر</span></button>
+              <button class="theme-opt" data-theme-val="gray"><span data-i18n="theme_gray">رمادي</span></button>
+              <button class="theme-opt" data-theme-val="light"><span data-i18n="theme_light">نهاري</span></button>
+            </div>
+          </div>
+
+          <!-- Updates Card Right Below Theme Picker -->
+          <div class="update-card card">
+            <div class="update-left">
+              <div class="update-icon">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+              </div>
+              <div>
+                <div class="setting-title" data-i18n="updates_title">تحديثات البرنامج</div>
+                <div class="setting-desc" id="updateStatusText" data-i18n="updates_current">الإصدار الحالي: v1.0.0 — SafoSweep</div>
+              </div>
+            </div>
+            <button id="checkUpdateBtn" class="btn-setting-action">
+              <span data-i18n="btn_check_update">فحص التحديثات</span>
+            </button>
+          </div>
+
+          <!-- Auto-Detected Hardware & Smart Profile Card -->
+          <div class="device-profile-card card">
+            <div class="dp-top">
+              <div class="dp-title-group">
+                <div class="dp-icon">
+                  <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <rect x="9" y="9" width="6" height="6"/>
+                    <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+                    <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+                    <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/>
+                    <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="setting-title" data-i18n="dp_title">التعرف التلقائي على الجهاز وضبط الإعدادات</div>
+                  <div class="setting-desc" id="dpRecommendationText" data-i18n="dp_sub">يتعرف البرنامج تلقائياً على مواصفات جهازك ويختار أفضل إعدادات أداء</div>
+                </div>
+              </div>
+              <div class="dp-controls">
+                <span class="dp-tier-badge" id="dpTierBadge">--</span>
+                <label class="switch" title="ضبط تلقائي">
+                  <input type="checkbox" id="optAutoProfile" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="dp-specs-grid">
+              <div class="dp-spec-chip">
+                <span class="dp-spec-lbl">CPU</span>
+                <span class="dp-spec-val" id="dpCpuVal">--</span>
+              </div>
+              <div class="dp-spec-chip">
+                <span class="dp-spec-lbl">RAM</span>
+                <span class="dp-spec-val" id="dpRamVal">--</span>
+              </div>
+              <div class="dp-spec-chip">
+                <span class="dp-spec-lbl">GPU</span>
+                <span class="dp-spec-val" id="dpGpuVal">--</span>
+              </div>
+              <div class="dp-spec-chip">
+                <span class="dp-spec-lbl" data-i18n="dp_system">النظام</span>
+                <span class="dp-spec-val" id="dpOsVal">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_ultralight">وضع الأجهزة الضعيفة جداً (أقل من 1 جيجا رام)</div>
+                <div class="setting-desc" data-i18n="set_ultralight_desc">يقلل استهلاك المعالج والرام لأقصى درجة مع الحفاظ على سرعة التنظيف</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optUltraLight" /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_autoscan">الفحص التلقائي عند فتح البرنامج</div>
+                <div class="setting-desc" data-i18n="set_autoscan_desc">معطّل افتراضياً لتتمكن من استكشاف البرنامج براحتك</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optAutoScan" /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_sound">المؤثرات الصوتية التفاعلية</div>
+                <div class="setting-desc" data-i18n="set_sound_desc">أصوات خفيفة عند الفحص والكنس والانتهاء</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optSoundFx" checked /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_motion">تأثيرات الموشن جرافيك والبارتكلز</div>
+                <div class="setting-desc" data-i18n="set_motion_desc">حلقات الهولوجرام والغبار والشرارات حول شخصية سيفو</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optMotionFx" checked /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_mini_close">إظهار الكبسولة العائمة المصغّرة عند الإغلاق</div>
+                <div class="setting-desc" data-i18n="set_mini_close_desc">تظهر أداة صغيرة عائمة لتسريع الرام وتنظيف الكاش بضغطة زر بدون فتح البرنامج</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optMiniOnClose" checked /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_ctx_menu">أمر التنظيف السريع في كليك يمين لسطح المكتب</div>
+                <div class="setting-desc" data-i18n="set_ctx_menu_desc">يضيف خيار "SafoSweep — تنظيف وتسريع فوري" لقائمة الزر الأيمن على سطح المكتب</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optDesktopMenu" /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_tray">التصغير بجانب الساعة عند الإغلاق (System Tray)</div>
+                <div class="setting-desc" data-i18n="set_tray_desc">يبقى البرنامج يعمل بهدوء بجانب الساعة للوصول السريع بدون إغلاقه</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optMinToTray" /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_ram_guard">حماية الرام التلقائية (فوق 85%)</div>
+                <div class="setting-desc" data-i18n="set_ram_guard_desc">يحرر الرام تلقائياً ويرسل إشعاراً إذا تجاوز استهلاك الذاكرة 85%</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optRamGuard" /><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row card">
+              <div>
+                <div class="setting-title" data-i18n="set_confirm_bin">تأكيد قبل إفراغ سلة المحذوفات</div>
+                <div class="setting-desc" data-i18n="set_confirm_bin_desc">إظهار رسالة تأكيد قبل حذف ملفات السلة نهائياً</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="optConfirmBin" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <!-- Whitelist / Exclusions Card -->
+          <div class="whitelist-card card">
+            <div class="wl-head">
+              <div>
+                <div class="setting-title" data-i18n="wl_title">قائمة الاستثناءات (Whitelist)</div>
+                <div class="setting-desc" data-i18n="wl_desc">اضغط على أي برنامج أو أضف مجلداً لاستثنائه وحمايته من مسح الكاش</div>
+              </div>
+              <button id="addExcludedFolderBtn" class="btn-tiny" data-i18n="wl_add_folder">+ إضافة مجلد</button>
+            </div>
+
+            <div class="wl-apps-row" id="wlAppsRow">
+              <button class="wl-chip" data-app="chrome">Chrome</button>
+              <button class="wl-chip" data-app="edge">Edge</button>
+              <button class="wl-chip" data-app="brave">Brave</button>
+              <button class="wl-chip" data-app="firefox">Firefox</button>
+              <button class="wl-chip" data-app="opera">Opera</button>
+              <button class="wl-chip" data-app="discord">Discord</button>
+              <button class="wl-chip" data-app="vscode">VS Code</button>
+              <button class="wl-chip" data-app="spotify">Spotify</button>
+            </div>
+
+            <div class="wl-paths-list" id="wlPathsList"></div>
+          </div>
+
+          <div class="setting-actions-grid">
+            <button id="relaunchAdminBtn" class="btn-setting-action">
+              <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span data-i18n="set_admin_btn">تشغيل كمسؤول (Admin)</span>
+            </button>
+
+            <button id="resetStatsBtn" class="btn-setting-action danger">
+              <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span data-i18n="set_reset_btn">تصفير إحصائيات التنظيف</span>
+            </button>
+          </div>
+
+          <button id="quitAppBtn" class="btn-setting-action danger" style="width:100%;">
+            <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span data-i18n="set_quit_btn">إنهاء البرنامج نهائياً (إغلاق كامل)</span>
+          </button>
+
+          <div id="safoBrandFooter" class="safo-brand-footer card" title="SafoAI Platform">
+            <div class="safo-brand-logo-wrap" id="safoBrandLogoWrap">
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" overflow="hidden" class="safo-brand-svg">
+                <style>
+                  .draw {
+                    fill-opacity: 0;
+                    stroke-dasharray: 100 100;
+                    stroke-dashoffset: 100;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                    animation:
+                      draw     var(--dur, .8s) cubic-bezier(.6, 0, .3, 1) var(--at, 0s) forwards,
+                      ink-fill .55s ease-out calc(var(--at, 0s) + var(--dur, .8s) * .62) forwards,
+                      ink-out  .45s ease      calc(var(--at, 0s) + var(--dur, .8s)) forwards;
+                  }
+                  @keyframes draw     { to { stroke-dashoffset: 0; } }
+                  @keyframes ink-fill { to { fill-opacity: 1; } }
+                  @keyframes ink-out  { to { stroke-opacity: 0; } }
+
+                  .draw-swoosh { --at: .05s; --dur: 1.1s; stroke: url(#wff306p304u15); stroke-width: 10; }
+                  .draw-letter { --dur: .7s;  stroke: var(--accent-1, #ef4444); stroke-width: 8; }
+                  .draw-star   { --at: 1.6s; --dur: .85s; stroke: url(#wff308); stroke-width: 3.5; }
+
+                  .l1 { --at: .35s; }  .l2 { --at: .49s; }  .l3 { --at: .63s; }
+                  .l4 { --at: .77s; }  .l5 { --at: .91s; }  .l6 { --at: 1.05s; }
+
+                  .safo-logo-letters { fill: var(--text-strong, #f8fafc); }
+
+                  .star-glow { animation: star-pulse 3s ease-in-out 2.9s infinite; }
+                  @keyframes star-pulse {
+                    0%, 100% { filter: none; }
+                    50%      { filter: drop-shadow(0 0 7px var(--accent-2, rgba(239,68,68,.7))); }
+                  }
+
+                  @media (prefers-reduced-motion: reduce) {
+                    .draw { animation: none; stroke: none; stroke-dasharray: none; stroke-dashoffset: 0; fill-opacity: 1; }
+                    .star-glow { animation: none; }
+                  }
+                </style>
+
+                <g class="star-glow">
+                  <g transform="translate(136.40 79.00) rotate(0.00) scale(0.354 0.354)" opacity="1.00">
+                    <g transform="translate(-100.00 -100.00)">
+                      <defs data-brush="1">
+                        <linearGradient id="wff308" x1="85.4%" y1="14.6%" x2="14.6%" y2="85.4%">
+                          <stop offset="0.000" style="stop-color: var(--accent-1, #ef4444)"/>
+                          <stop offset="1.000" style="stop-color: var(--text-strong, #f8fafc)"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="draw draw-star" pathLength="100" opacity="1" d="M100 54 Q107.36 92.64 146 100 Q107.36 107.36 100 146 Q92.64 107.36 54 100 Q92.64 92.64 100 54 Z" fill="url(#wff308)"/>
+                    </g>
+                  </g>
+                </g>
+
+                <g transform="translate(98.63 111.11) rotate(0.00) scale(0.126 0.126)" opacity="1.00">
+                  <g transform="translate(-748.906 -416.630)">
+                    <defs>
+                      <clipPath id="dbfb53510bi2x3">
+                        <path d="M0 0H1334V399H0Z"/>
+                      </clipPath>
+                    </defs>
+                    <g transform="matrix(1, 0, 0, 1, 87, 254)">
+                      <g clip-path="url(#dbfb53510bi2x3)">
+                        <g class="safo-logo-letters" fill-opacity="1" stroke="none">
+                          <g transform="translate(2.141771, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l1" pathLength="100" d="M 138.65625 4.84375 C 127.070312 4.84375 115.550781 3.597656 104.09375 1.109375 C 92.644531 -1.378906 81.765625 -4.914062 71.453125 -9.5 C 61.140625 -14.082031 51.769531 -19.503906 43.34375 -25.765625 C 34.925781 -32.035156 27.957031 -38.941406 22.4375 -46.484375 C 20.957031 -48.378906 20.347656 -50.503906 20.609375 -52.859375 C 20.878906 -55.210938 22.09375 -57.46875 24.25 -59.625 L 50.53125 -85.90625 C 52.414062 -87.65625 54.535156 -88.363281 56.890625 -88.03125 C 59.253906 -87.695312 61.648438 -86.382812 64.078125 -84.09375 C 70.140625 -77.625 77.144531 -71.796875 85.09375 -66.609375 C 93.050781 -61.421875 101.472656 -57.304688 110.359375 -54.265625 C 119.253906 -51.234375 127.945312 -49.71875 136.4375 -49.71875 C 153.6875 -49.71875 166.890625 -53.085938 176.046875 -59.828125 C 185.210938 -66.566406 189.796875 -75.863281 189.796875 -87.71875 C 189.796875 -95 187.269531 -101.234375 182.21875 -106.421875 C 177.164062 -111.609375 169.851562 -116.359375 160.28125 -120.671875 C 150.71875 -124.984375 139 -129.5 125.125 -134.21875 C 110.570312 -138.9375 97.632812 -144.019531 86.3125 -149.46875 C 74.988281 -154.925781 65.351562 -161.160156 57.40625 -168.171875 C 49.457031 -175.179688 43.425781 -183.332031 39.3125 -192.625 C 35.207031 -201.925781 33.15625 -212.773438 33.15625 -225.171875 C 33.15625 -242.554688 37.429688 -257.71875 45.984375 -270.65625 C 54.546875 -283.59375 66.675781 -293.664062 82.375 -300.875 C 98.070312 -308.082031 116.632812 -311.6875 138.0625 -311.6875 C 149.644531 -311.6875 160.992188 -310.238281 172.109375 -307.34375 C 183.234375 -304.445312 193.410156 -300.40625 202.640625 -295.21875 C 211.867188 -290.03125 219.445312 -283.929688 225.375 -276.921875 C 227.53125 -274.628906 228.640625 -272.132812 228.703125 -269.4375 C 228.773438 -266.75 227.867188 -264.257812 225.984375 -261.96875 L 204.765625 -237.703125 C 201.929688 -234.335938 199.097656 -232.820312 196.265625 -233.15625 C 193.441406 -233.5 190.410156 -234.75 187.171875 -236.90625 C 180.296875 -243.375 172.175781 -248.390625 162.8125 -251.953125 C 153.445312 -255.523438 144.316406 -257.3125 135.421875 -257.3125 C 120.734375 -257.3125 109.347656 -254.242188 101.265625 -248.109375 C 93.179688 -241.984375 89.140625 -234.132812 89.140625 -224.5625 C 89.140625 -216.882812 92.035156 -210.316406 97.828125 -204.859375 C 103.628906 -199.398438 111.445312 -194.515625 121.28125 -190.203125 C 131.113281 -185.890625 142.03125 -181.710938 154.03125 -177.671875 C 166.425781 -173.628906 178.28125 -169.25 189.59375 -164.53125 C 200.914062 -159.820312 211.023438 -154.164062 219.921875 -147.5625 C 228.816406 -140.957031 235.859375 -132.867188 241.046875 -123.296875 C 246.234375 -113.734375 248.828125 -102.144531 248.828125 -88.53125 C 248.828125 -74.25 246.128906 -61.347656 240.734375 -49.828125 C 235.347656 -38.304688 227.769531 -28.46875 218 -20.3125 C 208.226562 -12.15625 196.601562 -5.921875 183.125 -1.609375 C 169.65625 2.691406 154.832031 4.84375 138.65625 4.84375 Z M 138.65625 4.84375 "/>
+                            </g>
+                          </g>
+                        </g>
+                        <g class="safo-logo-letters" fill-opacity="1">
+                          <g transform="translate(270.343942, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l2" pathLength="100" d="M 221.53125 -205.375 C 223.425781 -205.375 224.976562 -204.765625 226.1875 -203.546875 C 227.394531 -202.335938 228 -200.722656 228 -198.703125 L 228 -6.265625 C 228 -4.378906 227.394531 -2.828125 226.1875 -1.609375 C 224.976562 -0.398438 223.425781 0.203125 221.53125 0.203125 L 199.09375 0.203125 C 195.863281 0.203125 193.578125 -1.28125 192.234375 -4.25 L 183.9375 -31.9375 C 175.71875 -20.476562 165.507812 -11.515625 153.3125 -5.046875 C 141.125 1.421875 127.617188 4.65625 112.796875 4.65625 C 98.773438 4.65625 85.800781 1.960938 73.875 -3.421875 C 61.945312 -8.816406 51.535156 -16.332031 42.640625 -25.96875 C 33.753906 -35.601562 26.816406 -46.921875 21.828125 -59.921875 C 16.835938 -72.929688 14.34375 -87.050781 14.34375 -102.28125 C 14.34375 -117.914062 16.800781 -132.300781 21.71875 -145.4375 C 26.644531 -158.570312 33.550781 -169.988281 42.4375 -179.6875 C 51.332031 -189.394531 61.742188 -196.910156 73.671875 -202.234375 C 85.597656 -207.554688 98.570312 -210.21875 112.59375 -210.21875 C 127.414062 -210.21875 140.957031 -206.984375 153.21875 -200.515625 C 165.476562 -194.046875 175.71875 -184.953125 183.9375 -173.234375 L 192.234375 -200.921875 C 193.578125 -203.890625 195.863281 -205.375 199.09375 -205.375 Z M 122.296875 -45.6875 C 130.109375 -45.6875 137.445312 -47.132812 144.3125 -50.03125 C 151.1875 -52.925781 157.25 -56.96875 162.5 -62.15625 C 167.757812 -67.34375 171.875 -73.375 174.84375 -80.25 C 177.8125 -87.125 179.296875 -94.535156 179.296875 -102.484375 C 179.296875 -110.566406 177.78125 -118.078125 174.75 -125.015625 C 171.71875 -131.953125 167.570312 -138.015625 162.3125 -143.203125 C 157.0625 -148.398438 151 -152.445312 144.125 -155.34375 C 137.25 -158.238281 129.90625 -159.6875 122.09375 -159.6875 C 114.40625 -159.6875 107.191406 -158.238281 100.453125 -155.34375 C 93.722656 -152.445312 87.796875 -148.398438 82.671875 -143.203125 C 77.546875 -138.015625 73.5 -131.953125 70.53125 -125.015625 C 67.570312 -118.078125 66.09375 -110.566406 66.09375 -102.484375 C 66.09375 -94.535156 67.570312 -87.125 70.53125 -80.25 C 73.5 -73.375 77.578125 -67.34375 82.765625 -62.15625 C 87.960938 -56.96875 93.925781 -52.925781 100.65625 -50.03125 C 107.394531 -47.132812 114.609375 -45.6875 122.296875 -45.6875 Z M 122.296875 -45.6875 "/>
+                            </g>
+                          </g>
+                        </g>
+                        <g class="safo-logo-letters" fill-opacity="1">
+                          <g transform="translate(525.206746, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l3" pathLength="100" d="M 126.125 -311.6875 C 129.09375 -311.6875 131.519531 -310.945312 133.40625 -309.46875 C 135.289062 -307.988281 136.234375 -306.035156 136.234375 -303.609375 L 136.234375 -271.0625 C 136.234375 -268.90625 135.320312 -267.082031 133.5 -265.59375 C 131.6875 -264.113281 129.363281 -263.375 126.53125 -263.375 C 115.613281 -263.375 106.953125 -260.507812 100.546875 -254.78125 C 94.148438 -249.0625 90.953125 -239.800781 90.953125 -227 L 90.953125 -205.171875 L 126.125 -205.171875 C 128.019531 -205.171875 129.503906 -204.628906 130.578125 -203.546875 C 131.648438 -202.472656 132.1875 -200.988281 132.1875 -199.09375 L 132.1875 -168.578125 C 132.1875 -164.398438 130.164062 -162.3125 126.125 -162.3125 L 90.953125 -162.3125 L 90.953125 -5.859375 C 90.953125 -1.816406 88.863281 0.203125 84.6875 0.203125 L 45.28125 0.203125 C 41.375 0.203125 39.421875 -1.816406 39.421875 -5.859375 L 39.421875 -162.3125 L 17.78125 -162.3125 C 13.738281 -162.3125 11.71875 -164.398438 11.71875 -168.578125 L 11.71875 -199.09375 C 11.71875 -203.144531 13.738281 -205.171875 17.78125 -205.171875 L 39.421875 -205.171875 L 39.421875 -226.1875 C 39.421875 -245.320312 42.921875 -261.1875 49.921875 -273.78125 C 56.929688 -286.382812 66.90625 -295.851562 79.84375 -302.1875 C 92.78125 -308.519531 108.207031 -311.6875 126.125 -311.6875 Z M 126.125 -311.6875 "/>
+                            </g>
+                          </g>
+                        </g>
+                        <g class="safo-logo-letters" fill-opacity="1">
+                          <g transform="translate(664.056831, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l4" pathLength="100" d="M 14.34375 -102.484375 C 14.34375 -117.578125 17.140625 -131.625 22.734375 -144.625 C 28.328125 -157.625 36.109375 -169.007812 46.078125 -178.78125 C 56.054688 -188.550781 67.644531 -196.195312 80.84375 -201.71875 C 94.050781 -207.25 108.335938 -210.015625 123.703125 -210.015625 C 138.929688 -210.015625 153.148438 -207.25 166.359375 -201.71875 C 179.566406 -196.195312 191.117188 -188.550781 201.015625 -178.78125 C 210.921875 -169.007812 218.632812 -157.625 224.15625 -144.625 C 229.6875 -131.625 232.453125 -117.578125 232.453125 -102.484375 C 232.453125 -87.523438 229.6875 -73.539062 224.15625 -60.53125 C 218.632812 -47.53125 210.921875 -36.144531 201.015625 -26.375 C 191.117188 -16.601562 179.566406 -8.957031 166.359375 -3.4375 C 153.148438 2.082031 138.929688 4.84375 123.703125 4.84375 C 108.335938 4.84375 94.050781 2.082031 80.84375 -3.4375 C 67.644531 -8.957031 56.054688 -16.601562 46.078125 -26.375 C 36.109375 -36.144531 28.328125 -47.53125 22.734375 -60.53125 C 17.140625 -73.539062 14.34375 -87.523438 14.34375 -102.484375 Z M 66.09375 -102.484375 C 66.09375 -91.429688 68.617188 -81.488281 73.671875 -72.65625 C 78.722656 -63.832031 85.5625 -56.859375 94.1875 -51.734375 C 102.8125 -46.617188 112.582031 -44.0625 123.5 -44.0625 C 134.414062 -44.0625 144.148438 -46.617188 152.703125 -51.734375 C 161.265625 -56.859375 168.035156 -63.832031 173.015625 -72.65625 C 178.003906 -81.488281 180.5 -91.429688 180.5 -102.484375 C 180.5 -113.671875 178.003906 -123.675781 173.015625 -132.5 C 168.035156 -141.320312 161.265625 -148.289062 152.703125 -153.40625 C 144.148438 -158.53125 134.414062 -161.09375 123.5 -161.09375 C 112.582031 -161.09375 102.8125 -158.53125 94.1875 -153.40625 C 85.5625 -148.289062 78.722656 -141.320312 73.671875 -132.5 C 68.617188 -123.675781 66.09375 -113.671875 66.09375 -102.484375 Z M 66.09375 -102.484375 "/>
+                            </g>
+                          </g>
+                        </g>
+                        <g class="safo-logo-letters" fill-opacity="1">
+                          <g transform="translate(910.835166, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l5" pathLength="100" d="M 297.34375 -9.90625 C 298.6875 -6.9375 298.75 -4.472656 297.53125 -2.515625 C 296.320312 -0.566406 294.035156 0.40625 290.671875 0.40625 L 247.203125 0.40625 C 244.910156 0.40625 242.851562 -0.367188 241.03125 -1.921875 C 239.21875 -3.472656 237.84375 -5.328125 236.90625 -7.484375 L 224.5625 -37.390625 L 83.484375 -37.390625 L 71.15625 -7.6875 C 70.207031 -5.53125 68.859375 -3.675781 67.109375 -2.125 C 65.359375 -0.570312 63.203125 0.203125 60.640625 0.203125 L 17.390625 0.203125 C 14.015625 0.203125 11.6875 -0.738281 10.40625 -2.625 C 9.125 -4.507812 9.160156 -7.003906 10.515625 -10.109375 L 141.296875 -303.203125 C 142.367188 -305.628906 143.945312 -307.546875 146.03125 -308.953125 C 148.125 -310.367188 150.25 -311.078125 152.40625 -311.078125 L 155.03125 -311.078125 C 157.457031 -311.078125 159.644531 -310.335938 161.59375 -308.859375 C 163.550781 -307.378906 165.070312 -305.425781 166.15625 -303 Z M 103.5 -86.3125 L 204.359375 -86.3125 L 154.03125 -208.59375 Z M 103.5 -86.3125 "/>
+                            </g>
+                          </g>
+                        </g>
+                        <g class="safo-logo-letters" fill-opacity="1">
+                          <g transform="translate(1218.651224, 316.052137)">
+                            <g>
+                              <path class="draw draw-letter l6" pathLength="100" d="M 52.359375 -234.875 C 46.828125 -234.875 41.800781 -236.1875 37.28125 -238.8125 C 32.769531 -241.445312 29.164062 -245.050781 26.46875 -249.625 C 23.78125 -254.207031 22.4375 -259.265625 22.4375 -264.796875 C 22.4375 -270.316406 23.78125 -275.332031 26.46875 -279.84375 C 29.164062 -284.363281 32.769531 -287.96875 37.28125 -290.65625 C 41.800781 -293.351562 46.828125 -294.703125 52.359375 -294.703125 C 58.015625 -294.703125 63.097656 -293.351562 67.609375 -290.65625 C 72.128906 -287.96875 75.734375 -284.363281 78.421875 -279.84375 C 81.117188 -275.332031 82.46875 -270.316406 82.46875 -264.796875 C 82.46875 -259.265625 81.117188 -254.207031 78.421875 -249.625 C 75.734375 -245.050781 72.128906 -241.445312 67.609375 -238.8125 C 63.097656 -236.1875 58.015625 -234.875 52.359375 -234.875 Z M 71.953125 -205.375 C 76.128906 -205.375 78.21875 -203.28125 78.21875 -199.09375 L 78.21875 -5.859375 C 78.21875 -1.816406 76.128906 0.203125 71.953125 0.203125 L 32.953125 0.203125 C 28.910156 0.203125 26.890625 -1.816406 26.890625 -5.859375 L 26.890625 -199.09375 C 26.890625 -203.28125 28.910156 -205.375 32.953125 -205.375 Z M 71.953125 -205.375 "/>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+
+                <g transform="translate(100.00 80.43) rotate(0.00) scale(1.358 1.358)" opacity="1.00">
+                  <g transform="translate(-93.55 -119.89)">
+                    <g xmlns="http://www.w3.org/2000/svg" data-part-name="كود مستورد · 2" data-part-id="304u15" transform="translate(84.87 122.33) rotate(0.00) scale(0.096 0.096)" opacity="1.00" class="active-part">
+                      <defs data-brush="1">
+                        <linearGradient id="wff306p304u15" x1="14.6%" y1="14.6%" x2="85.4%" y2="85.4%">
+                          <stop offset="0.000" style="stop-color: var(--accent-1, #ef4444)"/>
+                          <stop offset="1.000" style="stop-color: var(--text-strong, #f8fafc)"/>
+                        </linearGradient>
+                      </defs>
+                      <g transform="translate(-705.500 -423.375)">
+                        <path class="draw draw-swoosh" pathLength="100" d="M394 535 C520 395 694 315 905 312 C946 311 982 313 1017 318 C970 337 931 354 895 373 C700 365 548 414 394 535 Z" fill="url(#wff306p304u15)"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="safo-brand-caption">Powered by SafoAI</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
